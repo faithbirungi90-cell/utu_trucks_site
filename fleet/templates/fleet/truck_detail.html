@@ -1,4 +1,5 @@
 {% extends 'fleet/base.html' %}
+{% load static %}
 
 {% block content %}
 <section class="py-12 bg-gray-50 min-h-screen">
@@ -14,45 +15,45 @@
     </nav>
 
     <!-- Vehicle Images Section -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-  <!-- Main / Exterior Image -->
-  <div class="md:col-span-2 bg-slate-100 rounded-2xl overflow-hidden border border-slate-200">
-    {% if truck.main_image %}
-      <img src="{{ truck.main_image.url }}" alt="{{ truck.name }}" class="w-full h-80 object-cover">
-    {% elif truck.exterior_image %}
-      <img src="{{ truck.exterior_image.url }}" alt="{{ truck.name }} Exterior" class="w-full h-80 object-cover">
-    {% else %}
-      <div class="w-full h-80 flex items-center justify-center text-slate-400">No Main Image</div>
-    {% endif %}
-  </div>
-
-  <!-- Interior Image or Gallery -->
-  <div class="bg-slate-100 rounded-2xl overflow-hidden border border-slate-200 flex flex-col justify-between">
-    {% if truck.interior_image %}
-      <img src="{{ truck.interior_image.url }}" alt="{{ truck.name }} Interior" class="w-full h-60 object-cover">
-      <div class="p-3 bg-white border-t text-xs font-bold text-slate-700 text-center">Cabin Interior View</div>
-    {% else %}
-      <div class="w-full h-60 flex items-center justify-center text-slate-400">No Interior Image</div>
-    {% endif %}
-  </div>
-</div>
-
-<!-- Extra Gallery Images (If uploaded via admin) -->
-{% if gallery_images %}
-<div class="mb-8">
-  <h3 class="text-base font-bold text-slate-900 mb-4">Vehicle Gallery</h3>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-    {% for img in gallery_images %}
-      <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-        <img src="{{ img.image.url }}" alt="{{ img.caption|default:truck.name }}" class="w-full h-36 object-cover">
-        {% if img.caption %}
-          <p class="p-2 text-[10px] text-center font-semibold text-slate-600 bg-white">{{ img.caption }}</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      
+      <!-- Main / Exterior Image -->
+      <div class="md:col-span-2 bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center p-4">
+        {% if truck.main_image %}
+          <img src="{% static truck.main_image %}" alt="{{ truck.name }}" class="w-full h-80 object-contain filter drop-shadow-xl">
+        {% else %}
+          <div class="w-full h-80 flex items-center justify-center text-slate-400 font-bold">No Main Image</div>
         {% endif %}
       </div>
-    {% endfor %}
-  </div>
-</div>
-{% endif %}
+
+      <!-- Cabin Interior / Secondary Image -->
+      <div class="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between p-4">
+        <div class="w-full h-64 flex items-center justify-center">
+          <img src="{% static 'fleet/images/inside-truck.png' %}" alt="UTU Truck Cabin Interior" class="w-full h-full object-cover rounded-xl">
+        </div>
+        <div class="pt-3 border-t border-slate-800 text-xs font-bold text-utu-orange text-center uppercase tracking-wider">
+          Standard Ergonomic Cabin
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Extra Gallery Images (If uploaded via admin) -->
+    {% if gallery_images %}
+    <div class="mb-8">
+      <h3 class="text-base font-bold text-slate-900 mb-4">Vehicle Gallery</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {% for img in gallery_images %}
+          <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+            <img src="{{ img.image.url }}" alt="{{ img.caption|default:truck.name }}" class="w-full h-36 object-cover">
+            {% if img.caption %}
+              <p class="p-2 text-[10px] text-center font-semibold text-slate-600 bg-white">{{ img.caption }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
 
     <!-- Main Truck Detail Card -->
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-12">
@@ -60,7 +61,7 @@
         
         <!-- Header & Category -->
         <div class="mb-6">
-          <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-md bg-blue-50 text-blue-700 mb-3">
+          <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-md bg-utu-orange/15 text-utu-orange border border-utu-orange/30 mb-3">
             {{ truck.category.name }}
           </span>
           <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900">{{ truck.name }}</h1>
@@ -109,12 +110,12 @@
         <!-- Action CTAs -->
         <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-gray-100">
           <a href="{% url 'get_quote' %}?truck_id={{ truck.pk }}" 
-             class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition shadow">
+             class="px-6 py-3 bg-utu-orange text-slate-950 font-bold uppercase text-xs tracking-wider rounded-xl hover:bg-amber-500 transition shadow">
             Request Fleet Quote
           </a>
           {% if truck.brochure_pdf %}
             <a href="{{ truck.brochure_pdf.url }}" target="_blank" 
-               class="px-6 py-3 bg-white border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition">
+               class="px-6 py-3 bg-white border border-gray-300 text-gray-700 font-semibold text-xs uppercase tracking-wider rounded-xl hover:bg-gray-50 transition">
               Download Spec Sheet (PDF)
             </a>
           {% endif %}
@@ -129,7 +130,7 @@
         <h3 class="text-2xl font-bold text-gray-900 mb-6">Similar {{ truck.category.name }} Models</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {% for rel in related_trucks %}
-            <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between">
               <div>
                 <h4 class="font-bold text-gray-900 mb-1">{{ rel.name }}</h4>
                 <p class="text-xs text-gray-500 mb-4">{{ rel.tagline }}</p>
@@ -138,7 +139,7 @@
                   <div><strong>Payload:</strong> {{ rel.payload_capacity_kg }} kg</div>
                 </div>
               </div>
-              <a href="{% url 'truck_detail' rel.pk %}" class="mt-4 block text-center text-xs font-semibold text-blue-600 hover:underline">
+              <a href="{% url 'truck_detail' rel.pk %}" class="mt-4 block text-center text-xs font-bold text-utu-orange hover:underline">
                 View Specs &rarr;
               </a>
             </div>

@@ -29,7 +29,7 @@ class Command(BaseCommand):
         trucks = [
             {
                 'category': light_comm,
-                'name': 'Dongfeng EV45 (2.5 Tonne)',
+                'name': 'Dongfeng 2.5 Tonne (GVW)',
                 'tagline': 'Compact 3-seater electric delivery truck.',
                 'range_km': '350 km',
                 'payload_capacity_kg': 2480,
@@ -43,11 +43,11 @@ class Command(BaseCommand):
                 'drive_mode': '4x2',
                 'charging_port': 'CCS2',
                 'price': 'Contact for price',
-                'main_image': 'fleet/images/2.5T_dongfeng.png',
+                'main_image': 'fleet/images/DongFeng_2.5_Tonne.png',
             },
             {
                 'category': light_comm,
-                'name': 'Dayun 4 Tonne Truck',
+                'name': 'Dayun 4 Tonne (GVW)',
                 'tagline': 'Built for urban distribution with 7.2T loading capability.',
                 'range_km': '250 km',
                 'payload_capacity_kg': 7200,
@@ -65,7 +65,7 @@ class Command(BaseCommand):
             },
             {
                 'category': light_comm,
-                'name': 'Dongfeng CL L2 (4.5 Tonne)',
+                'name': 'Dongfeng 4.5 Tonne (GVW)',
                 'tagline': 'Refrigerated / cargo EV truck for urban logistics.',
                 'range_km': '200 km',
                 'payload_capacity_kg': 2200,
@@ -83,7 +83,7 @@ class Command(BaseCommand):
             },
             {
                 'category': med_duty,
-                'name': 'Dayun 7.5 Tonne Truck',
+                'name': 'Dayun 7.5 Tonne (GVW)',
                 'tagline': 'Versatile 7.2T capacity EV truck for regional transport.',
                 'range_km': '250 km',
                 'payload_capacity_kg': 7200,
@@ -97,11 +97,11 @@ class Command(BaseCommand):
                 'drive_mode': '4x2',
                 'charging_port': 'CCS2',
                 'price': 'Contact for price',
-                'main_image': 'fleet/images/default-truck.png'
+                'main_image': 'fleet/images/Dayun_7.5_Tonne.jpeg'
             },
             {
                 'category': med_duty,
-                'name': 'Dongfeng MNCL L2 (8.5 Tonne)',
+                'name': 'Dongfeng 8.5 Tonne (GVW)',
                 'tagline': 'Medium-duty electric logistics vehicle.',
                 'range_km': '200 km',
                 'payload_capacity_kg': 8500,
@@ -115,11 +115,11 @@ class Command(BaseCommand):
                 'drive_mode': '4x2',
                 'charging_port': 'CCS2',
                 'price': 'Contact for price',
-                'main_image': 'fleet/images/8.5T_dongfeng.png',
+                'main_image': 'fleet/images/Dongfeng_8.5_tonne.png',
             },
             {
                 'category': heavy_duty,
-                'name': 'Dayun 10 Tonne Truck',
+                'name': 'Dayun 10 Tonne (GVW)',
                 'tagline': 'High-capacity 10,000kg payload commercial logistics vehicle.',
                 'range_km': '200 km',
                 'payload_capacity_kg': 10000,
@@ -133,11 +133,11 @@ class Command(BaseCommand):
                 'drive_mode': '4x2',
                 'charging_port': 'CCS2',
                 'price': 'Contact for price',
-                'main_image': 'fleet/images/5_step_truck.png',
+                'main_image': 'fleet/images/Dayun_10_tonne.png',
             },
             {         
                 'category': heavy_duty,
-                'name': 'Dongfeng M3EV (12 Tonne)',
+                'name': 'Dongfeng 12 Tonne (GVW)',
                 'tagline': 'Heavy-duty EV chassis with 1000Nm motor torque',
                 'range_km': '200 km',
                 'payload_capacity_kg': 12000,
@@ -155,7 +155,7 @@ class Command(BaseCommand):
             },
             {
                 'category': heavy_duty,
-                'name': 'Dayun N6H 18 Tonne Truck',
+                'name': 'Dayun 18 Tonne (GVW)',
                 'tagline': 'Heavy-duty zero-emission cargo truck for heavy haulage.',
                 'range_km': '250 km',
                 'payload_capacity_kg': 7400,
