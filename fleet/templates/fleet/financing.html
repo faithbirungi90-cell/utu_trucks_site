@@ -1,0 +1,197 @@
+{% extends 'fleet/base.html' %}
+{% block title %}Fleet Financing & Efficiency Economics | UTU Commercial Fleet{% endblock %}
+
+{% block content %}
+<div class="bg-slate-950 text-white min-h-screen py-12 relative overflow-hidden">
+    <!-- Ambient Lighting Effects -->
+    <div class="absolute top-0 right-1/4 w-96 h-96 bg-utu-orange/10 rounded-full blur-[120px] pointer-events-none animate-pulse"></div>
+    <div class="absolute bottom-10 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none animate-pulse [animation-delay:2s]"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10 space-y-16">
+        
+        <!-- Header Section -->
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+            <div class="inline-flex items-center space-x-2 bg-utu-orange/15 border border-utu-orange/30 px-4 py-1.5 rounded-full text-utu-orange text-xs font-black uppercase tracking-wider">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Rebuilding Fleet Efficiency</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-white">
+                Financial Economics & <span class="text-utu-orange">Fleet Transformation</span>
+            </h1>
+            <p class="text-slate-400 text-sm md:text-base leading-relaxed">
+                Eliminate hidden operational leaks, fuel siphoning, and high combustion maintenance costs. Transitioning to UTU BEBE electric commercial trucks seals your logistical nightmares and guarantees immediate ROI.
+            </p>
+        </div>
+
+        <!-- Interactive Cost Comparison Dashboard (Per Truck Baseline) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <!-- Current Reality: Diesel Baseline -->
+            <div class="bg-slate-900 border border-rose-500/30 rounded-3xl p-8 space-y-6 shadow-xl">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <h3 class="text-xl font-bold text-rose-400 flex items-center space-x-2">
+                        <i class="bi bi-fuel-pump-fill"></i>
+                        <span>Current Diesel Reality (7-Ton)</span>
+                    </h3>
+                    <span class="bg-rose-500/10 text-rose-400 px-3 py-1 rounded-full text-xs font-bold">$90/= per KM</span>
+                </div>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between p-3 bg-slate-950 rounded-xl border border-slate-800">
+                        <span class="text-slate-400">Rental / Ownership Baseline:</span>
+                        <span class="font-bold text-white">KES 250,000</span>
+                    </div>
+                    <div class="flex justify-between p-3 bg-slate-950 rounded-xl border border-slate-800">
+                        <span class="text-slate-400">Fuel Expenses (5,000 KM @ 6KM/L):</span>
+                        <span class="font-bold text-white">KES 208,000</span>
+                    </div>
+                    <div class="flex justify-between p-4 bg-rose-500/10 rounded-xl border border-rose-500/30 text-base">
+                        <span class="font-black text-rose-300">Total Monthly Spend:</span>
+                        <span class="font-black text-rose-400">KES 458,000 / truck</span>
+                    </div>
+                </div>
+                <div class="space-y-2 text-xs text-slate-400 pt-2">
+                    <p class="font-bold text-rose-400 uppercase tracking-wider">Active Operation Leaks:</p>
+                    <p>• <strong>Fuel Theft:</strong> Significant profit losses from siphoning and lack of transparency.</p>
+                    <p>• <strong>Drive-Chain Maintenance:</strong> High service costs for traditional combustion engines.</p>
+                    <p>• <strong>Dirty Fuel & Tracking Gaps:</strong> Low-quality diesel damaging engines and poor fleet visibility.</p>
+                </div>
+            </div>
+
+            <!-- UTU BEBE Solution -->
+            <div class="bg-slate-900 border border-emerald-500/40 rounded-3xl p-8 space-y-6 shadow-xl relative">
+                <div class="absolute -top-3 right-6 bg-emerald-500 text-slate-950 font-black text-[10px] uppercase px-3 py-1 rounded-full tracking-wider">Instant ROI</div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <h3 class="text-xl font-bold text-emerald-400 flex items-center space-x-2">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                        <span>UTU BEBE Electric Solution</span>
+                    </h3>
+                    <span class="bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold">$72/= per KM</span>
+                </div>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between p-3 bg-slate-950 rounded-xl border border-slate-800">
+                        <span class="text-slate-400">Fixed Rate Structure:</span>
+                        <span class="font-bold text-white">KES 72/- per KM</span>
+                    </div>
+                    <div class="flex justify-between p-3 bg-slate-950 rounded-xl border border-slate-800">
+                        <span class="text-slate-400">Monthly Operational Range:</span>
+                        <span class="font-bold text-white">5,000 KM Monthly</span>
+                    </div>
+                    <div class="flex justify-between p-4 bg-emerald-500/10 rounded-xl border border-emerald-500/30 text-base">
+                        <span class="font-black text-emerald-300">New Monthly Total:</span>
+                        <span class="font-black text-emerald-400">KES 360,000 / truck</span>
+                    </div>
+                </div>
+                <div class="space-y-2 text-xs text-slate-400 pt-2">
+                    <p class="font-bold text-emerald-400 uppercase tracking-wider">Guaranteed Value Drivers:</p>
+                    <p>• <strong>Zero Fuel Leakage:</strong> 100% predictable energy expenditure with zero siphoning.</p>
+                    <p>• <strong>Predictive Maintenance:</strong> Optimized electric drive-chain with 24/7 real-time monitoring.</p>
+                    <p>• <strong>Massive Scale Savings:</strong> Saves <strong>1M monthly for every 10 trucks</strong> deployed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10-Truck Fleet Impact Highlight Banner -->
+        <div class="bg-gradient-to-r from-utu-orange to-amber-600 rounded-3xl p-8 md:p-12 text-slate-950 shadow-2xl space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="bg-slate-950 text-utu-orange px-4 py-1 rounded-full text-xs font-black uppercase tracking-wider">Multi-Truck Scale Impact</span>
+                <h2 class="text-3xl font-black">For Every 10 Trucks Deployed</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-slate-950 text-white p-6 rounded-2xl border border-slate-800 space-y-1">
+                    <span class="text-xs text-slate-400 uppercase">Diesel Baseline Cost</span>
+                    <h3 class="text-2xl font-black text-rose-400">KES 4.5 Million</h3>
+                    <p class="text-[11px] text-slate-500">Monthly Fleet Expenditure</p>
+                </div>
+                <div class="bg-slate-950 text-white p-6 rounded-2xl border border-slate-800 space-y-1">
+                    <span class="text-xs text-slate-400 uppercase">Utu Bebe Electric Service</span>
+                    <h3 class="text-2xl font-black text-emerald-400">KES 3.25 Million</h3>
+                    <p class="text-[11px] text-slate-500">Monthly Fleet Expenditure</p>
+                </div>
+                <div class="bg-slate-950 text-white p-6 rounded-2xl border border-slate-800 space-y-1">
+                    <span class="text-xs text-slate-400 uppercase">Guaranteed Net Savings</span>
+                    <h3 class="text-2xl font-black text-utu-orange">KES 12.5 Million</h3>
+                    <p class="text-[11px] text-slate-500">Net Annual Savings (1.25M Monthly)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phased Deployment Timeline & Tonnage Specs -->
+        <div class="space-y-8 bg-slate-900 border border-slate-800 p-8 md:p-12 rounded-3xl">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h2 class="text-3xl font-bold text-white">Phased Deployment Timeline & Vehicle Tiers</h2>
+                <p class="text-slate-400 text-sm">Our structured 4-phase rollout ensures smooth pre-qualification, site infrastructure setup, and long-term fleet optimization.</p>
+            </div>
+
+            <!-- Tonnage Rates Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-slate-300">
+                    <thead class="bg-slate-950 text-utu-orange text-xs uppercase font-black tracking-wider border-b border-slate-800">
+                        <tr>
+                            <th class="p-4">Vehicle Model (GVW)</th>
+                            <th class="p-4">Est. Range (Fully Loaded)</th>
+                            <th class="p-4">Rate per KM (KES)</th>
+                            <th class="p-4">Rate per KM (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        <tr class="hover:bg-slate-800/50 transition">
+                            <td class="p-4 font-bold text-white">7 Ton Truck</td>
+                            <td class="p-4">300 KM</td>
+                            <td class="p-4 text-utu-orange font-black">KES 72</td>
+                            <td class="p-4">$0.56</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/50 transition">
+                            <td class="p-4 font-bold text-white">10 Ton Truck</td>
+                            <td class="p-4">250 KM</td>
+                            <td class="p-4 text-utu-orange font-black">KES </td>
+                            <td class="p-4">$0.68</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/50 transition">
+                            <td class="p-4 font-bold text-white">18 Ton Truck</td>
+                            <td class="p-4">200 KM</td>
+                            <td class="p-4 text-utu-orange font-black">KES 85</td>
+                            <td class="p-4">$0.81</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-[11px] text-slate-500 mt-2">*Terms and conditions apply excluding Driver and VAT.</p>
+            </div>
+
+            <!-- 4 Phases Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pt-4">
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-2">
+                    <span class="text-xs font-black text-utu-orange uppercase">Phase 1 (2-4 Weeks)</span>
+                    <h4 class="font-bold text-white">Pre-Qualifications</h4>
+                    <p class="text-xs text-slate-400">NDA/LOI execution, test truck trials, technical engineering audits, and route mapping.</p>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-2">
+                    <span class="text-xs font-black text-utu-orange uppercase">Phase 2</span>
+                    <h4 class="font-bold text-white">Pre-Deployment</h4>
+                    <p class="text-xs text-slate-400">Site infrastructure setup, securing KPLC approvals for high-power lines, and comprehensive driver onboarding.</p>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-2">
+                    <span class="text-xs font-black text-utu-orange uppercase">Phase 3 (1-3 Months)</span>
+                    <h4 class="font-bold text-white">Deployment Fulfillment</h4>
+                    <p class="text-xs text-slate-400">Assembly slot allocation, specialized body building, 360-degree safety validation, and live fleet handover.</p>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-2">
+                    <span class="text-xs font-black text-utu-orange uppercase">Phase 4</span>
+                    <h4 class="font-bold text-white">Post-Deployment</h4>
+                    <p class="text-xs text-slate-400">Weekly performance reviews, constant turnaround optimization, and charging site expansion evaluations.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action Banner -->
+        <div class="bg-gradient-to-r from-utu-orange to-amber-600 rounded-3xl p-8 md:p-12 text-slate-950 flex flex-col md:flex-row items-center justify-between shadow-2xl">
+            <div class="space-y-2 mb-6 md:mb-0">
+                <h3 class="text-2xl md:text-3xl font-black">Upscale with UTU BEBE Tech Today</h3>
+                <p class="text-slate-900 text-sm font-medium">Replace every operational problem with a guaranteed financial solution. Partner with Kenya's #1 EV dealer.</p>
+            </div>
+            <a href="{% url 'inquiry' %}" class="bg-slate-950 text-white hover:bg-slate-900 px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-lg">
+                Lead Today - Inquire Now
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

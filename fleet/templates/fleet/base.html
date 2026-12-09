@@ -8,11 +8,9 @@
     <title>{% block title %}UTU Commercial Fleet | Sustainable Transport Solutions{% endblock %}</title>
 
     <!-- Browser Tab Favicon -->
-
     <link rel="icon" type="image/png" href="{% static 'fleet/images/utu_logo.png' %}?v=2">
     <link rel="shortcut icon" type="image/png" href="{% static 'fleet/images/utu_logo.png' %}?v=2">
     
-
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -31,6 +29,94 @@
         }
       }
     </script>
+    <style>
+        /* Floating Quick-Action Sidebar (Maxus Style) */
+        .floating-sidebar {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #0B132B;
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.6);
+            border-left: 1px solid rgba(245, 166, 35, 0.3);
+        }
+        .floating-sidebar a {
+            padding: 12px 14px;
+            color: #cbd5e1;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.2s ease-in-out;
+            font-size: 1.1rem;
+        }
+        .floating-sidebar a:last-child {
+            border-bottom: none;
+        }
+        .side-icon-btn {
+        position: relative;
+        padding: 12px 14px;
+        color: #cbd5e1;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        transition: all 0.2s ease-in-out;
+        font-size: 1.1rem;
+        }
+        .side-icon-btn .tooltip-text {
+        visibility: hidden;
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #0B132B;
+        color: #F5A623;
+        text-align: center;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        border: 1px solid rgba(245, 166, 35, 0.4);
+        margin-right: 10px;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+        }
+        .side-icon-btn:hover .tooltip-text {
+        visibility: visible;
+        opacity: 1;
+        }
+        .side-icon-btn:hover {
+        background: #F5A623;
+        color: #0B132B;
+        }
+        .side-icon-btn:hover i {
+        color: #0B132B !important;
+        }
+        @media (max-width: 768px) {
+            .floating-sidebar {
+                top: auto;
+                bottom: 100px;
+                transform: none;
+                border-radius: 8px 0 0 8px;
+            }
+            .floating-sidebar a {
+                padding: 10px 12px;
+                font-size: 1rem;
+            }
+        }
+    </style>
 </head>
 <body class="bg-utu-light text-slate-800 font-sans antialiased flex flex-col min-h-screen">
 
@@ -45,7 +131,7 @@
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wide uppercase">
+            <nav class="hidden lg:flex items-center space-x-6 text-xs font-semibold tracking-wide uppercase">
                 <a href="{% url 'home' %}" 
                    class="transition py-1 border-b-2 {% if request.resolver_match.url_name == 'home' %}text-utu-orange border-utu-orange drop-shadow-[0_0_8px_rgba(245,166,35,0.8)]{% else %}text-gray-300 border-transparent hover:text-utu-orange{% endif %}">
                     Home
@@ -53,6 +139,14 @@
                 <a href="{% url 'lineup' %}" 
                    class="transition py-1 border-b-2 {% if request.resolver_match.url_name == 'lineup' %}text-utu-orange border-utu-orange drop-shadow-[0_0_8px_rgba(245,166,35,0.8)]{% else %}text-gray-300 border-transparent hover:text-utu-orange{% endif %}">
                     Commercial Lineup
+                </a>
+                <a href="{% url 'financing' %}" 
+                   class="transition py-1 border-b-2 {% if request.resolver_match.url_name == 'financing' %}text-utu-orange border-utu-orange drop-shadow-[0_0_8px_rgba(245,166,35,0.8)]{% else %}text-gray-300 border-transparent hover:text-utu-orange{% endif %}">
+                    Financing
+                </a>
+                <a href="{% url 'dc_charging' %}" 
+                   class="transition py-1 border-b-2 {% if request.resolver_match.url_name == 'dc_charging' %}text-utu-orange border-utu-orange drop-shadow-[0_0_8px_rgba(245,166,35,0.8)]{% else %}text-gray-300 border-transparent hover:text-utu-orange{% endif %}">
+                    DC Charging
                 </a>
                 <a href="{% url 'technology' %}" 
                    class="transition py-1 border-b-2 {% if request.resolver_match.url_name == 'technology' %}text-utu-orange border-utu-orange drop-shadow-[0_0_8px_rgba(245,166,35,0.8)]{% else %}text-gray-300 border-transparent hover:text-utu-orange{% endif %}">
@@ -62,27 +156,64 @@
                    class="transition py-1 border-b-2 {% if request.resolver_match.url_name == 'get_quote' %}text-utu-orange border-utu-orange drop-shadow-[0_0_8px_rgba(245,166,35,0.8)]{% else %}text-gray-300 border-transparent hover:text-utu-orange{% endif %}">
                     Get Quotation
                 </a>
+                <a href="{% url 'inquiry' %}" class="transition py-1 border-b-2 {% if request.resolver_match.url_name == 'inquiry' %}text-utu-orange border-utu-orange drop-shadow-[0_0_8px_rgba(245,166,35,0.8)]{% else %}text-gray-300 border-transparent hover:text-utu-orange{% endif %}">
+        Inquire
+    </a>
             </nav>
 
             <!-- Desktop CTA Button -->
-            <a href="{% url 'get_quote' %}" class="hidden md:inline-block bg-utu-orange hover:bg-utu-orangeHover text-gray-900 font-bold text-xs uppercase px-5 py-2.5 rounded shadow transition">
-                Request Quote
+            <a href="https://wa.me/254728510072?text=Hello%20UTU%20Fleet%20Team,%20I%20would%20like%20to%20book%20a%20test%20drive%20for%20one%20of%20your%20commercial%20electric%20vehicles." class="hidden lg:inline-block bg-utu-orange hover:bg-utu-orangeHover text-gray-900 font-bold text-xs uppercase px-5 py-2.5 rounded shadow transition">
+                Book a Test Drive
             </a>
 
             <!-- Mobile Hamburger Toggle Button -->
-            <button id="menuToggleBtn" aria-label="Open Menu" class="md:hidden text-2xl text-white hover:text-utu-orange focus:outline-none p-1">
+            <button id="menuToggleBtn" aria-label="Open Menu" class="lg:hidden text-2xl text-white hover:text-utu-orange focus:outline-none p-1">
                 <i class="bi bi-list"></i>
             </button>
         </div>
     </header>
-    
+
+    <!-- FLOATING QUICK-ACTION SIDEBAR -->
+    <div class="floating-sidebar" aria-label="Quick Actions">
+    <!-- 1. Get Quotation -->
+    <a href="{% url 'get_quote' %}" class="side-icon-btn" title="Get Quotation">
+        <i class="bi bi-file-earmark-text text-utu-orange"></i>
+        <span class="tooltip-text">Get Quotation</span>
+    </a>
+
+    <!-- 2. Financing & TCO -->
+    <a href="{% url 'financing' %}" class="side-icon-btn" title="Financing">
+        <i class="bi bi-cash-coin text-utu-orange"></i>
+        <span class="tooltip-text">Financing & TCO</span>
+    </a>
+
+    <!-- 3. DC Fast Charging -->
+    <a href="{% url 'dc_charging' %}" class="side-icon-btn" title="DC Charging">
+        <i class="bi bi-lightning-charge text-utu-orange"></i>
+        <span class="tooltip-text">DC Fast Charging</span>
+    </a>
+
+    <!-- 4. Book Test Drive (Links directly to WhatsApp +254728510072) -->
+    <a href="https://wa.me/254728510072?text=Hello%20UTU%20Fleet%20Team,%20I%20would%20like%20to%20book%20a%20test%20drive%20for%20one%20of%20your%20commercial%20electric%20vehicles." 
+       target="_blank" rel="noopener noreferrer" class="side-icon-btn" title="Book Test Drive">
+        <i class="bi bi-speedometer2 text-utu-orange"></i>
+        <span class="tooltip-text">Book Test Drive</span>
+    </a>
+
+    <!-- 5. Location (Opens Google Maps to Karen 31 Retail Mall, Nairobi) -->
+    <a href="https://www.google.com/maps/search/?api=1&query=Karen+31+Retail+Mall+Ngong+Road+Nairobi" 
+       target="_blank" rel="noopener noreferrer" class="side-icon-btn" title="Showroom Location">
+        <i class="bi bi-geo-alt text-utu-orange"></i>
+        <span class="tooltip-text">Showroom Location</span>
+    </a>
+</div>
 
     <!-- MOBILE OFF-CANVAS SIDEBAR & BACKDROP -->
     <!-- Darkened Overlay Backdrop -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
 
     <!-- Sliding Sidebar Panel -->
-    <aside id="mobileSidebar" class="fixed top-0 right-0 w-80 h-full bg-slate-950 text-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col shadow-2xl border-l border-slate-800">
+    <aside id="mobileSidebar" class="fixed top-0 right-0 w-80 h-full bg-slate-950 text-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col shadow-2xl border-l border-slate-800">
         
         <!-- Sidebar Header -->
         <div class="p-6 flex items-center justify-between border-b border-slate-800">
@@ -97,7 +228,7 @@
         </div>
 
         <!-- Navigation Links -->
-        <nav class="flex-1 px-6 py-8 space-y-4 flex flex-col text-sm font-bold tracking-wide uppercase">
+        <nav class="flex-1 px-6 py-6 space-y-3 flex flex-col text-sm font-bold tracking-wide uppercase overflow-y-auto">
             <a href="{% url 'home' %}" 
                class="p-3 rounded-xl flex items-center space-x-3 transition {% if request.resolver_match.url_name == 'home' %}bg-utu-orange/15 text-utu-orange border border-utu-orange/30{% else %}text-slate-300 hover:bg-slate-900 hover:text-utu-orange{% endif %}">
                 <i class="bi bi-house-door text-lg text-utu-orange"></i>
@@ -107,6 +238,16 @@
                class="p-3 rounded-xl flex items-center space-x-3 transition {% if request.resolver_match.url_name == 'lineup' %}bg-utu-orange/15 text-utu-orange border border-utu-orange/30{% else %}text-slate-300 hover:bg-slate-900 hover:text-utu-orange{% endif %}">
                 <i class="bi bi-truck text-lg text-utu-orange"></i>
                 <span>Commercial Lineup</span>
+            </a>
+            <a href="{% url 'financing' %}" 
+               class="p-3 rounded-xl flex items-center space-x-3 transition {% if request.resolver_match.url_name == 'financing' %}bg-utu-orange/15 text-utu-orange border border-utu-orange/30{% else %}text-slate-300 hover:bg-slate-900 hover:text-utu-orange{% endif %}">
+                <i class="bi bi-cash-coin text-lg text-utu-orange"></i>
+                <span>Financing</span>
+            </a>
+            <a href="{% url 'dc_charging' %}" 
+               class="p-3 rounded-xl flex items-center space-x-3 transition {% if request.resolver_match.url_name == 'dc_charging' %}bg-utu-orange/15 text-utu-orange border border-utu-orange/30{% else %}text-slate-300 hover:bg-slate-900 hover:text-utu-orange{% endif %}">
+                <i class="bi bi-lightning-charge text-lg text-utu-orange"></i>
+                <span>DC Charging</span>
             </a>
             <a href="{% url 'technology' %}" 
                class="p-3 rounded-xl flex items-center space-x-3 transition {% if request.resolver_match.url_name == 'technology' %}bg-utu-orange/15 text-utu-orange border border-utu-orange/30{% else %}text-slate-300 hover:bg-slate-900 hover:text-utu-orange{% endif %}">

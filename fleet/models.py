@@ -91,3 +91,16 @@ class QuoteRequest(models.Model):
 
     def __str__(self):
         return f"{self.full_name} - {self.truck_model}"
+
+class FleetInquiry(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    vehicle_type = models.CharField(max_length=100, default="Electric Truck / Matatu")
+    desired_range = models.CharField(max_length=50, blank=True, null=True)
+    fleet_size = models.IntegerField(default=1)
+    specific_questions = models.TextField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Inquiry from {self.name} - Fleet Size: {self.fleet_size}"        

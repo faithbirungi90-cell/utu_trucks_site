@@ -1,0 +1,59 @@
+{% extends 'fleet/base.html' %}
+{% block title %}Fleet Inquiry | UTU Commercial Fleet{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-6 py-12">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
+        <h1 class="text-3xl font-black text-slate-900 mb-2 text-center">Fleet Inquiry Form</h1>
+        <p class="text-slate-600 text-sm text-center mb-8">Have specific questions about daily range, payload capacities, or custom fleet requirements? Fill out the details below and our technical team at <span class="text-utu-orange font-bold">inquiries@utucars.africa</span> will get right back to you.</p>
+
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+            
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Full Name / Business Name</label>
+                <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-utu-orange text-sm">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Email Address</label>
+                    <input type="email" name="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-utu-orange text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Phone Number</label>
+                    <input type="text" name="phone" required placeholder="+254 7XX XXX XXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-utu-orange text-sm">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Vehicle Type</label>
+                    <select name="vehicle_type" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-utu-orange text-sm bg-white">
+                        <option value="Electric Truck">Commercial Electric Truck</option>
+                        <option value="Electric Matatu">Electric Commuter Van / Matatu</option>
+                        <option value="Light Cargo">Light Duty Delivery Van</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Desired Daily Range</label>
+                    <input type="text" name="desired_range" placeholder="e.g. 250km" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-utu-orange text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Estimated Fleet Size</label>
+                    <input type="number" name="fleet_size" value="1" min="1" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-utu-orange text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Specific Questions or Route Requirements</label>
+                <textarea name="specific_questions" rows="4" placeholder="Tell us about your routes, load weights, or charging setup..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-utu-orange text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-utu-orange hover:bg-utu-orangeHover text-slate-900 font-black text-sm uppercase py-4 rounded-xl shadow-lg transition">
+                Send Inquiry to UTU Fleet Team
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

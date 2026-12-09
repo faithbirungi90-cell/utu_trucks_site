@@ -6,25 +6,20 @@
 {% block content %}
 <!-- 1. HERO SECTION -->
 <section id="home-hero" class="relative w-full min-h-[calc(100vh-80px)] flex items-center bg-gray-900 overflow-hidden">
-        <!-- Background Slideshow Images -->
-         <div id="hero-slideshow" class="absolute inset-0 z-0 w-full h-full">
-        <!-- Slide 1: 18T Prime Mover -->
-        <div class="slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out">
-            <img src="{% static 'fleet/images/Electrical-Prime-Mover.jpg' %}" alt="UTU 18T Electric Prime Mover" class="w-full h-full object-cover object-center filter brightness-[0.8]">
-        </div>
-        <!-- Slide 2: 21T Heavy Prime Mover -->
-        <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-            <img src="{% static 'fleet/images/Group_prime_movers.jpg' %}" alt="UTU 21T Heavy Prime Mover" class="w-full h-full object-cover object-center filter brightness-[0.8]">
-        </div>
-        <!-- Slide 3: Telematics & EV Tech -->
-        <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-            <img src="{% static 'fleet/images/Prime_mover.jpg' %}" alt="UTU Fleet Technology" class="w-full h-full object-cover object-center filter brightness-[0.8]">
-        </div>
-        <!-- Slide 4: Commercial Fleet Lineup -->
-        <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-            <img src="{% static 'fleet/images/Interior_primemover.jpg' %}" alt="UTU Commercial Lineup" class="w-full h-full object-cover object-center filter brightness-[0.8]">
-        </div>        
-        <!-- Gradient Overlay -->
+        <!-- Background Video -->
+    <div class="absolute inset-0 z-0 w-full h-full overflow-hidden">
+        <video 
+            autoplay 
+            loop 
+            muted 
+            playsinline 
+            poster="{% static 'fleet/images/Electrical-Prime-Mover.jpg' %}"
+            class="w-full h-full object-cover object-center filter brightness-[0.8]">
+            <source src="{% static 'fleet/videos/UTUBEBE_Video.mp4' %}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <!-- Gradient Overlay (Kept so your white text stays readable) -->
         <div class="absolute inset-0 bg-gradient-to-t from-utu-dark/95 via-utu-dark/50 to-transparent"></div>
     </div>
 
@@ -153,7 +148,7 @@
             <!-- Left: Full-Cover Transparent Card -->
             <div class="lg:col-span-5 order-2 lg:order-1">
                 <div class="group relative rounded-3xl overflow-hidden bg-transparent h-96 sm:h-[420px] shadow-2xl transition-all duration-500 transform hover:-translate-y-2 flex items-center justify-center">
-                    <img src="{% static 'fleet/images/inside-truck.png' %}" 
+                    <img src="{% static 'fleet/images/4T_UTUBEBE.jpeg' %}" 
                          alt="UTU Commercial Electric Truck Interior" 
                          class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-110">
                     
@@ -430,212 +425,418 @@
 
 {% block extra_scripts %}
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        // --- 3. UNIQUE UTU LEASING & SAVINGS CALCULATOR LOGIC ---
-        const truckModel = document.getElementById('utuTruckModel');
-        const depositSlider = document.getElementById('utuDepositSlider');
-        const depositValue = document.getElementById('utuDepositValue');
-        const termBtns = document.querySelectorAll('.utu-term-btn');
-        
-        const monthlyPaymentDisplay = document.getElementById('utuMonthlyPayment');
-        const monthlySavingsDisplay = document.getElementById('utuMonthlySavings');
-        const principalDisplay = document.getElementById('utuPrincipal');
-        const totalInterestDisplay = document.getElementById('utuTotalInterest');
-        const totalPayableDisplay = document.getElementById('utuTotalPayable');
-        const whatsappFinanceBtn = document.getElementById('utuFinanceWhatsappLink');
 
-        let currentTerm = 36;
-        const annualRate = 0.15; // 15% p.a.
+document.addEventListener('DOMContentLoaded', () => {
 
-        function formatCurrency(val) {
-            return 'KES ' + Math.round(val).toLocaleString('en-KE');
-        }
+// --- 3. UNIQUE UTU LEASING & SAVINGS CALCULATOR LOGIC ---
 
-        function calculateUTULease() {
-            if (!truckModel || !depositSlider) return;
+const truckModel = document.getElementById('utuTruckModel');
 
-            const price = parseFloat(truckModel.value);
-            const selectedOption = truckModel.options[truckModel.selectedIndex];
-            const truckName = selectedOption.text.split('—')[0].trim();
-            const fuelSavings = parseFloat(selectedOption.getAttribute('data-fuel-save')) || 45000;
+const depositSlider = document.getElementById('utuDepositSlider');
 
-            const depositPct = parseFloat(depositSlider.value);
-            const depositAmt = price * (depositPct / 100);
-            const principal = price - depositAmt;
+const depositValue = document.getElementById('utuDepositValue');
 
-            const monthlyRate = annualRate / 12;
-            const monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, currentTerm)) / 
-                                   (Math.pow(1 + monthlyRate, currentTerm) - 1);
+const termBtns = document.querySelectorAll('.utu-term-btn');
 
-            const totalPayable = (monthlyPayment * currentTerm) + depositAmt;
-            const totalInterest = (monthlyPayment * currentTerm) - principal;
 
-            // Update DOM
-            depositValue.textContent = `${depositPct}% (${formatCurrency(depositAmt)})`;
-            monthlyPaymentDisplay.textContent = formatCurrency(monthlyPayment);
-            monthlySavingsDisplay.textContent = `~ ${formatCurrency(fuelSavings)} / mo`;
-            principalDisplay.textContent = formatCurrency(principal);
-            totalInterestDisplay.textContent = formatCurrency(totalInterest);
-            totalPayableDisplay.textContent = formatCurrency(totalPayable);
+const monthlyPaymentDisplay = document.getElementById('utuMonthlyPayment');
 
-            // Update WhatsApp Link
-            if (whatsappFinanceBtn) {
-                const msg = `Hello UTU Fleet Team, I reviewed the leasing estimates for the *${truckName}*:\n- Deposit: ${depositPct}% (${formatCurrency(depositAmt)})\n- Lease Term: ${currentTerm} Months\n- Est. Monthly Payment: ${formatCurrency(monthlyPayment)}\n- Estimated Fuel Savings: ${formatCurrency(fuelSavings)}/month.\n\nI would like to request an official lease proposal.`;
-                whatsappFinanceBtn.href = `https://wa.me/254768667992?text=${encodeURIComponent(msg)}`;
-            }
-        }
+const monthlySavingsDisplay = document.getElementById('utuMonthlySavings');
 
-        termBtns.forEach(btn => {
-            btn.addEventListener('click', function () {
-                termBtns.forEach(b => {
-                    b.classList.remove('bg-utu-orange', 'text-slate-950', 'border-utu-orange');
-                    b.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700');
-                });
-                this.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
-                this.classList.add('bg-utu-orange', 'text-slate-950', 'border-utu-orange');
+const principalDisplay = document.getElementById('utuPrincipal');
 
-                currentTerm = parseInt(this.getAttribute('data-term'));
-                calculateUTULease();
-            });
-        });
+const totalInterestDisplay = document.getElementById('utuTotalInterest');
 
-        if (truckModel && depositSlider) {
-            truckModel.addEventListener('change', calculateUTULease);
-            depositSlider.addEventListener('input', calculateUTULease);
-            calculateUTULease();
-        }
-        
-        // --- 1. HERO SLIDESHOW LOGIC (3-second rotation) ---
-        const slides = document.querySelectorAll('#hero-slideshow .slide');
-        const dots = document.querySelectorAll('.hero-dot');
-        let currentSlide = 0;
-        const totalSlides = slides.length;
+const totalPayableDisplay = document.getElementById('utuTotalPayable');
 
-        if (slides.length > 0) {
-            function showSlide(index) {
-                slides.forEach((slide, i) => {
-                    if (i === index) {
-                        slide.classList.remove('opacity-0');
-                        slide.classList.add('opacity-100');
-                    } else {
-                        slide.classList.remove('opacity-100');
-                        slide.classList.add('opacity-0');
-                    }
-                });
+const whatsappFinanceBtn = document.getElementById('utuFinanceWhatsappLink');
 
-                dots.forEach((dot, i) => {
-                    if (i === index) {
-                        dot.classList.remove('bg-white/40');
-                        dot.classList.add('bg-utu-orange');
-                    } else {
-                        dot.classList.remove('bg-utu-orange');
-                        dot.classList.add('bg-white/40');
-                    }
-                });
-            }
 
-            function nextSlide() {
-                currentSlide = (currentSlide + 1) % totalSlides;
-                showSlide(currentSlide);
-            }
 
-            // Change image every 5000ms (3 seconds)
-            setInterval(nextSlide, 5000);
-        }
+let currentTerm = 36;
 
-        // --- 2. MOTION CANVAS LOGIC ---
-        const canvas = document.getElementById('motionCanvas');
-        if (!canvas) return;
-        
-        const ctx = canvas.getContext('2d');
+const annualRate = 0.15; // 15% p.a.
 
-        let width, height;
-        let particles = [];
-        let mouse = { x: null, y: null, radius: 150 };
 
-        function resize() {
-            width = canvas.width = canvas.parentElement.offsetWidth;
-            height = canvas.height = canvas.parentElement.offsetHeight;
-        }
 
-        window.addEventListener('resize', resize);
-        resize();
+function formatCurrency(val) {
 
-        window.addEventListener('mousemove', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            mouse.x = e.clientX - rect.left;
-            mouse.y = e.clientY - rect.top;
-        });
+return 'KES ' + Math.round(val).toLocaleString('en-KE');
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 1.5;
-                this.vy = (Math.random() - 0.5) * 1.5;
-                this.size = Math.random() * 2 + 1;
-            }
+}
 
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
 
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
 
-                if (mouse.x && mouse.y) {
-                    let dx = mouse.x - this.x;
-                    let dy = mouse.y - this.y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-                    if (distance < mouse.radius) {
-                        this.size = 4;
-                    } else {
-                        this.size = 2;
-                    }
-                }
-            }
+function calculateUTULease() {
 
-            draw() {
-                ctx.fillStyle = '#ea580c';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
+if (!truckModel || !depositSlider) return;
 
-        for (let i = 0; i < 60; i++) {
-            particles.push(new Particle());
-        }
 
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
 
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    let dx = particles[i].x - particles[j].x;
-                    let dy = particles[i].y - particles[j].y;
-                    let dist = Math.sqrt(dx * dx + dy * dy);
+const price = parseFloat(truckModel.value);
 
-                    if (dist < 120) {
-                        ctx.strokeStyle = `rgba(234, 88, 12, ${1 - dist / 120})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
+const selectedOption = truckModel.options[truckModel.selectedIndex];
 
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
+const truckName = selectedOption.text.split('—')[0].trim();
 
-            requestAnimationFrame(animate);
-        }
+const fuelSavings = parseFloat(selectedOption.getAttribute('data-fuel-save')) || 45000;
 
-        animate();
-    });
+
+
+const depositPct = parseFloat(depositSlider.value);
+
+const depositAmt = price * (depositPct / 100);
+
+const principal = price - depositAmt;
+
+
+
+const monthlyRate = annualRate / 12;
+
+const monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, currentTerm)) /
+
+(Math.pow(1 + monthlyRate, currentTerm) - 1);
+
+
+
+const totalPayable = (monthlyPayment * currentTerm) + depositAmt;
+
+const totalInterest = (monthlyPayment * currentTerm) - principal;
+
+
+
+// Update DOM
+
+depositValue.textContent = `${depositPct}% (${formatCurrency(depositAmt)})`;
+
+monthlyPaymentDisplay.textContent = formatCurrency(monthlyPayment);
+
+monthlySavingsDisplay.textContent = `~ ${formatCurrency(fuelSavings)} / mo`;
+
+principalDisplay.textContent = formatCurrency(principal);
+
+totalInterestDisplay.textContent = formatCurrency(totalInterest);
+
+totalPayableDisplay.textContent = formatCurrency(totalPayable);
+
+
+
+// Update WhatsApp Link
+
+if (whatsappFinanceBtn) {
+
+const msg = `Hello UTU Fleet Team, I reviewed the leasing estimates for the *${truckName}*:\n- Deposit: ${depositPct}% (${formatCurrency(depositAmt)})\n- Lease Term: ${currentTerm} Months\n- Est. Monthly Payment: ${formatCurrency(monthlyPayment)}\n- Estimated Fuel Savings: ${formatCurrency(fuelSavings)}/month.\n\nI would like to request an official lease proposal.`;
+
+whatsappFinanceBtn.href = `https://wa.me/254768667992?text=${encodeURIComponent(msg)}`;
+
+}
+
+}
+
+
+
+termBtns.forEach(btn => {
+
+btn.addEventListener('click', function () {
+
+termBtns.forEach(b => {
+
+b.classList.remove('bg-utu-orange', 'text-slate-950', 'border-utu-orange');
+
+b.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700');
+
+});
+
+this.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
+
+this.classList.add('bg-utu-orange', 'text-slate-950', 'border-utu-orange');
+
+
+
+currentTerm = parseInt(this.getAttribute('data-term'));
+
+calculateUTULease();
+
+});
+
+});
+
+
+
+if (truckModel && depositSlider) {
+
+truckModel.addEventListener('change', calculateUTULease);
+
+depositSlider.addEventListener('input', calculateUTULease);
+
+calculateUTULease();
+
+}
+
+
+// --- 1. HERO SLIDESHOW LOGIC (3-second rotation) ---
+
+const slides = document.querySelectorAll('#hero-slideshow .slide');
+
+const dots = document.querySelectorAll('.hero-dot');
+
+let currentSlide = 0;
+
+const totalSlides = slides.length;
+
+
+
+if (slides.length > 0) {
+
+function showSlide(index) {
+
+slides.forEach((slide, i) => {
+
+if (i === index) {
+
+slide.classList.remove('opacity-0');
+
+slide.classList.add('opacity-100');
+
+} else {
+
+slide.classList.remove('opacity-100');
+
+slide.classList.add('opacity-0');
+
+}
+
+});
+
+
+
+dots.forEach((dot, i) => {
+
+if (i === index) {
+
+dot.classList.remove('bg-white/40');
+
+dot.classList.add('bg-utu-orange');
+
+} else {
+
+dot.classList.remove('bg-utu-orange');
+
+dot.classList.add('bg-white/40');
+
+}
+
+});
+
+}
+
+
+
+function nextSlide() {
+
+currentSlide = (currentSlide + 1) % totalSlides;
+
+showSlide(currentSlide);
+
+}
+
+
+
+// Change image every 5000ms (3 seconds)
+
+setInterval(nextSlide, 5000);
+
+}
+
+
+
+// --- 2. MOTION CANVAS LOGIC ---
+
+const canvas = document.getElementById('motionCanvas');
+
+if (!canvas) return;
+
+
+const ctx = canvas.getContext('2d');
+
+
+
+let width, height;
+
+let particles = [];
+
+let mouse = { x: null, y: null, radius: 150 };
+
+
+
+function resize() {
+
+width = canvas.width = canvas.parentElement.offsetWidth;
+
+height = canvas.height = canvas.parentElement.offsetHeight;
+
+}
+
+
+
+window.addEventListener('resize', resize);
+
+resize();
+
+
+
+window.addEventListener('mousemove', (e) => {
+
+const rect = canvas.getBoundingClientRect();
+
+mouse.x = e.clientX - rect.left;
+
+mouse.y = e.clientY - rect.top;
+
+});
+
+
+
+class Particle {
+
+constructor() {
+
+this.x = Math.random() * width;
+
+this.y = Math.random() * height;
+
+this.vx = (Math.random() - 0.5) * 1.5;
+
+this.vy = (Math.random() - 0.5) * 1.5;
+
+this.size = Math.random() * 2 + 1;
+
+}
+
+
+
+update() {
+
+this.x += this.vx;
+
+this.y += this.vy;
+
+
+
+if (this.x < 0 || this.x > width) this.vx *= -1;
+
+if (this.y < 0 || this.y > height) this.vy *= -1;
+
+
+
+if (mouse.x && mouse.y) {
+
+let dx = mouse.x - this.x;
+
+let dy = mouse.y - this.y;
+
+let distance = Math.sqrt(dx * dx + dy * dy);
+
+if (distance < mouse.radius) {
+
+this.size = 4;
+
+} else {
+
+this.size = 2;
+
+}
+
+}
+
+}
+
+
+
+draw() {
+
+ctx.fillStyle = '#ea580c';
+
+ctx.beginPath();
+
+ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+
+ctx.fill();
+
+}
+
+}
+
+
+
+for (let i = 0; i < 60; i++) {
+
+particles.push(new Particle());
+
+}
+
+
+
+function animate() {
+
+ctx.clearRect(0, 0, width, height);
+
+
+
+for (let i = 0; i < particles.length; i++) {
+
+for (let j = i + 1; j < particles.length; j++) {
+
+let dx = particles[i].x - particles[j].x;
+
+let dy = particles[i].y - particles[j].y;
+
+let dist = Math.sqrt(dx * dx + dy * dy);
+
+
+
+if (dist < 120) {
+
+ctx.strokeStyle = `rgba(234, 88, 12, ${1 - dist / 120})`;
+
+ctx.lineWidth = 0.5;
+
+ctx.beginPath();
+
+ctx.moveTo(particles[i].x, particles[i].y);
+
+ctx.lineTo(particles[j].x, particles[j].y);
+
+ctx.stroke();
+
+}
+
+}
+
+}
+
+
+
+particles.forEach(p => {
+
+p.update();
+
+p.draw();
+
+});
+
+
+
+requestAnimationFrame(animate);
+
+}
+
+
+
+animate();
+
+});
+
 </script>
-{% endblock %}
+
+{% endblock %} 

@@ -3,10 +3,11 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.conf import settings
 from .models import TruckCategory, TruckModel, QuoteRequest
+from .forms import FleetInquiryForm
 
 
 def home(request):
-    trucks = TruckModel.objects.all()
+    trucks = TruckModel.objects.all().order_by('id')
     featured_truck = TruckModel.objects.filter(featured=True).first() or trucks.first()
 
     return render(
@@ -19,18 +20,15 @@ def home(request):
     )
 
 
-def lineup(request):
-    # Order by creation ID so it follows the exact list order in seed_trucks.py
-    trucks = TruckModel.objects.all().order_by('id')
-    categories = TruckCategory.objects.all()
-    
-    return render(request, 'fleet/lineup.html', {
-        'trucks': trucks, 
-        'categories': categories
-    })
+def lineup(request, category_slug=None):
+    # Order by creation ID so it follows the intended fleet sequence
+    trucks = TruckModel.objects.select_related('category').all().order_by('id')
+    categories = TruckCategory.objects.all().order_by('id')
 
-    if category_slug:
-        trucks = trucks.filter(category__slug=category_slug)
+    # Support both /lineup/<category_slug>/ and /lineup/?category=<slug>
+    active_category = category_slug or request.GET.get('category')
+    if active_category:
+        trucks = trucks.filter(category__slug=active_category)
 
     return render(
         request,
@@ -38,18 +36,21 @@ def lineup(request):
         {
             'categories': categories,
             'trucks': trucks,
-            'selected_category': category_slug,
+            'selected_category': active_category,
         },
     )
 
 
 def truck_detail(request, pk):
     truck = get_object_or_404(TruckModel, pk=pk)
-    related_trucks = TruckModel.objects.filter(category=truck.category).exclude(pk=pk)[:3]
+    related_trucks = (
+        TruckModel.objects.filter(category=truck.category)
+        .exclude(pk=pk)
+        .order_by('id')[:3]
+    )
     # Safely fetch related inline gallery images if available
-    gallery_images = getattr(truck, 'images', None)
-    if gallery_images is not None:
-        gallery_images = gallery_images.all()
+    gallery_manager = getattr(truck, 'images', None)
+    gallery_images = gallery_manager.all() if gallery_manager is not None else []
 
     return render(
         request,
@@ -66,17 +67,25 @@ def technology(request):
     return render(request, 'fleet/technology.html')
 
 
+def financing_view(request):
+    return render(request, 'fleet/financing.html')
+
+
+def dc_charging_view(request):
+    return render(request, 'fleet/dc_charging.html')
+
+
 def get_quote(request):
-    trucks = TruckModel.objects.all()
+    trucks = TruckModel.objects.all().order_by('id')
     selected_truck_id = request.GET.get('truck_id')
 
     if request.method == 'POST':
-        full_name = request.POST.get('full_name')
-        company_name = request.POST.get('company_name', 'N/A')
-        email = request.POST.get('email')
-        phone = request.POST.get('phone')
+        full_name = (request.POST.get('full_name') or '').strip()
+        company_name = (request.POST.get('company_name') or 'N/A').strip()
+        email = (request.POST.get('email') or '').strip()
+        phone = (request.POST.get('phone') or '').strip()
         truck_id = request.POST.get('truck_id')
-        message = request.POST.get('message', 'None')
+        message = (request.POST.get('message') or 'None').strip()
 
         truck_obj = (
             TruckModel.objects.filter(id=truck_id).first() if truck_id else None
@@ -107,19 +116,18 @@ Client Details:
 
 Message / Notes:
 {message}
-        """
+"""
 
-        # 3. Send email to Customer Care
+        # 3. Send email to Customer Care without blocking quote creation
         try:
             send_mail(
                 subject=subject,
                 message=email_body,
-                from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', email),
+                from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@utufleet.africa'),
                 recipient_list=['customercare@utucars.africa'],
                 fail_silently=False,
             )
-        except Exception as e:
-            # Logs or ignores email failure so database entry is still saved smoothly
+        except Exception:
             pass
 
         messages.success(
@@ -136,3 +144,31 @@ Message / Notes:
             'selected_truck_id': selected_truck_id,
         },
     )
+
+
+def inquiry_view(request):
+    if request.method == 'POST':
+        form = FleetInquiryForm(request.POST)
+        if form.is_valid():
+            inquiry = form.save()
+
+            send_mail(
+                subject=f"New Fleet Inquiry from {inquiry.name}",
+                message=(
+                    f"Name: {inquiry.name}\n"
+                    f"Email: {inquiry.email}\n"
+                    f"Phone: {inquiry.phone}\n"
+                    f"Vehicle: {inquiry.vehicle_type}\n"
+                    f"Range: {inquiry.desired_range}\n"
+                    f"Fleet Size: {inquiry.fleet_size}\n\n"
+                    f"Questions:\n{inquiry.specific_questions}"
+                ),
+                from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@utufleet.africa'),
+                recipient_list=['inquiries@utucars.africa'],
+                fail_silently=True,
+            )
+            return render(request, 'fleet/inquiry_success.html', {'inquiry': inquiry})
+    else:
+        form = FleetInquiryForm()
+
+    return render(request, 'fleet/inquiry_form.html', {'form': form})

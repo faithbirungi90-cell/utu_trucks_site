@@ -1,0 +1,187 @@
+{% extends 'fleet/base.html' %}
+{% block title %}DC Fast Charging & Infrastructure | UTU Commercial Fleet{% endblock %}
+
+{% block content %}
+<div class="bg-slate-950 text-white min-h-screen py-12 relative overflow-hidden">
+    <!-- Animated Ambient Lighting Effects -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-utu-orange/10 rounded-full blur-[120px] pointer-events-none animate-pulse"></div>
+    <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none animate-pulse [animation-delay:2s]"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10 space-y-16">
+        
+        <!-- Header Section -->
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+            <div class="inline-flex items-center space-x-2 bg-utu-orange/15 border border-utu-orange/30 px-4 py-1.5 rounded-full text-utu-orange text-xs font-black uppercase tracking-wider">
+                <i class="bi bi-lightning-charge-fill"></i>
+                <span>Next-Gen Heavy Duty Charging</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-white">
+                DC Fast Charging & <span class="text-utu-orange">Infrastructure</span>
+            </h1>
+            <p class="text-slate-400 text-sm md:text-base leading-relaxed">
+                Powering commercial electric fleets requires high-capacity architecture, intelligent load balancing, and rapid turnaround times to ensure maximum operational uptime across East Africa.
+            </p>
+        </div>
+
+        <!-- Interactive Core Pillars Selector (Tabs) -->
+        <div class="flex flex-wrap justify-center gap-3 border-b border-slate-800 pb-6">
+            <button onclick="switchTab('infrastructure')" id="btn-infrastructure" class="tab-btn px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition bg-utu-orange text-slate-950 shadow-[0_0_20px_rgba(245,166,35,0.4)]">
+                <i class="bi bi-cpu me-2"></i>Infrastructure & Architecture
+            </button>
+            <button onclick="switchTab('types')" id="btn-types" class="tab-btn px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">
+                <i class="bi bi-speedometer2 me-2"></i>Charging Speeds & MCS
+            </button>
+            <button onclick="switchTab('requirements')" id="btn-requirements" class="tab-btn px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">
+                <i class="bi bi-shield-check me-2"></i>Grid & Site Requirements
+            </button>
+            <button onclick="switchTab('costs')" id="btn-costs" class="tab-btn px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">
+                <i class="bi bi-cash-coin me-2"></i>Deployment Costs
+            </button>
+        </div>
+
+        <!-- Tab Content Containers with Smooth Transitions -->
+        <div class="transition-all duration-300">
+            
+            <!-- 1. Infrastructure Tab -->
+            <div id="tab-infrastructure" class="tab-content grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl space-y-4 hover:border-utu-orange/50 transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-utu-orange/20 text-utu-orange flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                        <i class="bi bi-battery-charging"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Depot Energy Hubs</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Centralized overnight or mid-shift charging stations engineered for commercial vehicle yards, providing high-power throughput with automated scheduling.
+                    </p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl space-y-4 hover:border-utu-orange/50 transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-utu-orange/20 text-utu-orange flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Smart Load Balancing</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Intelligent software platforms dynamically distribute available grid power across multiple charging bays, avoiding expensive peak tariff surcharges.
+                    </p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl space-y-4 hover:border-utu-orange/50 transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-utu-orange/20 text-utu-orange flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Regenerative Fleet Sync</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Real-time telematics link vehicle battery management systems (BMS) directly with chargers to optimize charging cycles and preserve battery longevity.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. Types Tab -->
+            <div id="tab-types" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-white">DC Fast Charging (DCFC)</h3>
+                        <span class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold">50 kW - 350 kW</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Delivers direct current straight to the truck battery, bypassing onboard AC converters. Ideal for light and medium-duty commercial electric trucks, achieving 20% to 80% charge within 45 to 90 minutes.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><i class="bi bi-check-circle-fill text-utu-orange me-2"></i> CCS2 & CHAdeMO standard connectors</li>
+                        <li><i class="bi bi-check-circle-fill text-utu-orange me-2"></i> Perfect for multi-drop urban delivery routes</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-white">Megawatt Charging System (MCS)</h3>
+                        <span class="bg-utu-orange/20 text-utu-orange px-3 py-1 rounded-full text-xs font-bold">Up to 3,000+ kW</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        The gold standard for heavy-duty long-haul electric prime movers and large commercial buses. Engineered to transfer massive energy loads safely, cutting full recharge times for heavy trucks down to under 30 minutes.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><i class="bi bi-check-circle-fill text-utu-orange me-2"></i> Liquid-cooled high-capacity cables</li>
+                        <li><i class="bi bi-check-circle-fill text-utu-orange me-2"></i> Designed for heavy regional freight and prime movers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. Requirements Tab -->
+            <div id="tab-requirements" class="tab-content hidden max-w-4xl mx-auto bg-slate-900 border border-slate-800 p-8 rounded-3xl space-y-6">
+                <h3 class="text-2xl font-bold text-white">Key Deployment Requirements</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-utu-orange text-base"><i class="bi bi-lightning-fill me-2"></i>High-Voltage Grid Feed</h4>
+                        <p class="text-slate-400">Requires dedicated industrial step-down transformers and robust grid connections capable of supporting high concurrent loads.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-utu-orange text-base"><i class="bi bi-shield-lock-fill me-2"></i>Safety & Compliance</h4>
+                        <p class="text-slate-400">Adherence to international electrical safety standards, automated thermal runaway monitoring, and emergency isolation circuits.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-utu-orange text-base"><i class="bi bi-pc-display me-2"></i>Open Charge Point Protocol (OCPP)</h4>
+                        <p class="text-slate-400">Management software compliant with OCPP standards to enable remote diagnostics, user access management, and billing automation.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-utu-orange text-base"><i class="bi bi-geo-alt-fill me-2"></i>Strategic Siting & Space</h4>
+                        <p class="text-slate-400">Adequate turning radiuses and drive-through bays designed specifically for 12T to 28T commercial trucks and multi-axle prime movers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Costs Tab -->
+            <div id="tab-costs" class="tab-content hidden max-w-4xl mx-auto bg-slate-900 border border-slate-800 p-8 rounded-3xl space-y-6">
+                <h3 class="text-2xl font-bold text-white">Commercial Fleet Charging Investment Breakdown</h3>
+                <p class="text-slate-400 text-sm">Deploying commercial charging infrastructure involves equipment procurement, electrical upgrades, trenching, and software integration.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center space-y-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">DC Fast Charger Unit</span>
+                        <h4 class="text-xl font-black text-utu-orange">$32,000 – $150,000</h4>
+                        <p class="text-xs text-slate-400">Per high-power hardware installation (50kW+)</p>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center space-y-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Medium Fleet Depot Setup</span>
+                        <h4 class="text-xl font-black text-utu-orange">$64,000 – $250,000</h4>
+                        <p class="text-xs text-slate-400">Includes panels, trenching, and grid integration</p>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center space-y-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Megawatt Charging System</span>
+                        <h4 class="text-xl font-black text-utu-orange">$320,000 – $950,000</h4>
+                        <p class="text-xs text-slate-400">Ultra-high-power heavy freight infrastructure</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Call to Action Banner -->
+        <div class="bg-gradient-to-r from-utu-orange to-amber-600 rounded-3xl p-8 md:p-12 text-slate-950 flex flex-col md:flex-row items-center justify-between shadow-2xl">
+            <div class="space-y-2 mb-6 md:mb-0">
+                <h3 class="text-2xl md:text-3xl font-black">Ready to Electrify Your Commercial Fleet?</h3>
+                <p class="text-slate-900 text-sm font-medium">Speak with our energy and engineering specialists for a custom depot charging roadmap.</p>
+            </div>
+            <a href="{% url 'inquiry' %}" class="bg-slate-950 text-white hover:bg-slate-900 px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-lg">
+                Submit Fleet Inquiry
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- Tab Switching Script -->
+<script>
+function switchTab(tabId) {
+    // Hide all contents
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+    // Remove active styles from all buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-utu-orange', 'text-slate-950', 'shadow-[0_0_20px_rgba(245,166,35,0.4)]');
+        btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+    });
+
+    // Show selected content
+    document.getElementById('tab-' + tabId).classList.remove('hidden');
+    // Highlight active button
+    const activeBtn = document.getElementById('btn-' + tabId);
+    activeBtn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+    activeBtn.classList.add('bg-utu-orange', 'text-slate-950', 'shadow-[0_0_20px_rgba(245,166,35,0.4)]');
+}
+</script>
+{% endblock %}
